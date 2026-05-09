@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/boardgame.json",
+  "title": "桌遊資料 Schema",
+  "type": "object",
+  "required": [
+    "桌遊ID",
+    "桌遊名稱",
+    "最少玩家數",
+    "最多玩家數",
+    "最短遊玩時間",
+    "最長遊玩時間",
+    "主要類型",
+    "機制標籤",
+    "建議熟練度",
+    "語言需求",
+    "最低年齡"
+  ],
+  "properties": {
+    "桌遊ID": {
+      "type": "string",
+      "description": "桌遊的唯一識別碼（可為 UUID 或自訂代碼）"
+    },
+    "桌遊名稱": {
+      "type": "string",
+      "description": "桌遊的正式名稱"
+    },
+    "最少玩家數": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "遊戲可進行的最少玩家數"
+    },
+    "最多玩家數": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "遊戲可進行的最多玩家數"
+    },
+    "最短遊玩時間": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "遊玩所需的最短時間（分鐘）"
+    },
+    "最長遊玩時間": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "遊玩所需的最長時間（分鐘）"
+    },
+    "主要類型": {
+      "type": "string",
+      "enum": ["派對", "策略", "合作", "陣營", "輕度"],
+      "description": "桌遊的主要分類類型"
+    },
+    "機制標籤": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "遊戲機制標籤（例如：卡牌管理、角色扮演、隱藏身分等）"
+    },
+    "建議熟練度": {
+      "type": "string",
+      "enum": ["新手", "一般", "進階"],
+      "description": "適合的玩家熟練度"
+    },
+    "語言需求": {
+      "type": "string",
+      "enum": ["無文字", "中文", "英文", "多語言"],
+      "description": "桌遊是否需要特定語言能力"
+    },
+    "最低年齡": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "建議的最低遊玩年齡"
+    },
+    "桌遊簡介": {
+      "type": "string",
+      "description": "用於顯示給使用者看的桌遊說明文字"
+    },
+    "備註": {
+      "type": "string",
+      "description": "其他補充說明（非結構化資訊）"
+    }
+  },
+  "additionalProperties": false
+}
