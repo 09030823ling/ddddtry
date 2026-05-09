@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>結構化條件填選</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>結構化條件填選</h1>
+
+  <!-- 玩家人數 -->
+  <div class="form-group">
+    <label>玩家人數（最少 / 最多）</label>
+    <div class="inline-group">
+      <input type="number" id="minPlayers" placeholder="Min" min="1">
+      <input type="number" id="maxPlayers" placeholder="Max" min="1">
+    </div>
+  </div>
+
+  <!-- 遊戲時間 -->
+  <div class="form-group">
+    <label>遊戲時間區間（分鐘）</label>
+    <select id="playTime">
+      <option value="">請選擇</option>
+      <option value="15-30">15–30</option>
+      <option value="30-60">30–60</option>
+      <option value="60-120">60–120</option>
+    </select>
+  </div>
+
+  <!-- 玩家熟練度 -->
+  <div class="form-group">
+    <label>玩家熟練度</label>
+    <select id="experience">
+      <option value="">請選擇</option>
+      <option value="newbie">Newbie</option>
+      <option value="casual">Casual</option>
+      <option value="hardcore">Hardcore</option>
+    </select>
+  </div>
+
+  <!-- 偏好類型 -->
+  <div class="form-group checkbox-group">
+    <label>偏好類型（可複選）</label>
+    <label><input type="checkbox" name="genre" value="party"> Party</label>
+    <label><input type="checkbox" name="genre" value="strategy"> Strategy</label>
+    <label><input type="checkbox" name="genre" value="co-op"> Co-op</label>
+    <label><input type="checkbox" name="genre" value="faction"> Faction</label>
+  </div>
+
+  <!-- 語言需求 -->
+  <div class="form-group">
+    <label>語言需求</label>
+    <select id="language">
+      <option value="">請選擇</option>
+      <option value="zh">中文</option>
+      <option value="en">英文</option>
+      <option value="no-language">無文字需求</option>
+    </select>
+  </div>
+
+  <!-- 年齡限制 -->
+  <div class="form-group">
+    <label>最低年齡限制</label>
+    <input type="number" id="ageLimit" placeholder="例如：8">
+  </div>
+
+  <button onclick="submitConditions()">送出條件</button>
+
+  <pre id="output">JSON 結果將顯示於此</pre>
+</div>
+
+<script>
+  function submitConditions() {
+    const genres = [];
+    document.querySelectorAll('input[name="genre"]:checked')
+      .forEach(cb => genres.push(cb.value));
+
+    const conditionData = {
+      players: {
+        min: document.getElementById('minPlayers').value || null,
+        max: document.getElementById('maxPlayers').value || null
+      },
+      playTime: document.getElementById('playTime').value || null,
+      experienceLevel: document.getElementById('experience').value || null,
+      preferredGenres: genres,
+      language: document.getElementById('language').value || null,
+      ageLimit: document.getElementById('ageLimit').value || null
+    };
+
+    console.log('User Condition JSON:', conditionData);
+    document.getElementById('output').textContent =
+      JSON.stringify(conditionData, null, 2);
+  }
+</script>
+
+</body>
+</html>
