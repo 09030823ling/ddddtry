@@ -1,0 +1,18 @@
+[
+  {
+    "game_id": "BGG_12345",
+    "game_name_zh": "展翅高飛",
+    "game_name_en": "Wingspan",
+    "player_count": { "min": 1, "max": 5 },
+    "play_time": { "min_minutes": 40, "max_minutes": 70 },
+    "complexity_level": "中等",
+    "game_type": ["策略", "卡牌"],
+    "mechanics": ["引擎建構", "資源管理", "手牌管理"],
+    "language_dependency": "低",
+    "available_languages": ["英文"],
+    "data_source": {
+      "provider": "BoardGameGeek",
+      "source_url": "https://boardgamegeek.com/boardgame/12345"
+    }
+  }
+]
